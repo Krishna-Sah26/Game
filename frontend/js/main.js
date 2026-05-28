@@ -15,6 +15,20 @@ function closeAlert() {
   document.getElementById('alertBar').style.display = 'none';
 }
 
+function toggleMobileNav() {
+  document.body.classList.toggle('nav-open');
+  document.body.classList.remove('sidebar-open');
+}
+
+function toggleSidebar() {
+  document.body.classList.toggle('sidebar-open');
+  document.body.classList.remove('nav-open');
+}
+
+function closeResponsivePanels() {
+  document.body.classList.remove('nav-open', 'sidebar-open');
+}
+
 function openLoginModal() {
   document.getElementById('loginModal').style.display = 'flex';
 }
@@ -183,6 +197,7 @@ function logout() {
   localStorage.removeItem('token');
   currentUser = null;
   updateUIForLoggedOutUser();
+  closeResponsivePanels();
 }
 
 function updateUIForLoggedInUser() {
@@ -392,4 +407,10 @@ window.addEventListener('DOMContentLoaded', async () => {
     }
   }
   loadMatches();
+});
+
+window.addEventListener('resize', () => {
+  if (window.innerWidth > 1024) {
+    closeResponsivePanels();
+  }
 });

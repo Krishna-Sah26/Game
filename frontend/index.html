@@ -14,6 +14,7 @@
   </div>
   <nav class="navbar">
     <div class="nav-left">
+      <button class="menu-toggle" type="button" aria-label="Open menu" onclick="toggleMobileNav()">Menu</button>
       <div class="logo">
         <span>fair</span><span class="accent">play</span>
       </div>
@@ -47,6 +48,10 @@
       <button class="btn-logout" onclick="logout()" id="logoutBtn" style="display: none;">LOGOUT</button>
     </div>
   </nav>
+  <div class="mobile-actions">
+    <button class="mobile-action-btn" type="button" onclick="toggleSidebar()">Browse Sports</button>
+    <button class="mobile-action-btn" type="button" onclick="toggleMobileNav()">Account Menu</button>
+  </div>
   <div class="sports-tabs">
     <button class="tab active">INPLAY</button>
     <button class="tab">FANTASY PRO</button>
@@ -164,6 +169,7 @@
       </div>
     </main>
   </div>
+  <div class="mobile-overlay" onclick="closeResponsivePanels()"></div>
   <footer class="footer">
     <div class="footer-content">
       <div class="footer-col">
