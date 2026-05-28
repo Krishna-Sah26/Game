@@ -1,5 +1,5 @@
-const socket = io('http://localhost:5000');
-const API_BASE = 'http://localhost:5000/api';
+const socket = io('https://game-production-0949.up.railway.app');
+const API_BASE = 'https://game-production-0949.up.railway.app/api';
 const ADMIN_WHATSAPP = '9779806840014';
 let currentUser = null;
 let currentBet = null;
