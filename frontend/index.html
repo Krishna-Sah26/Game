@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FairPlay - Betting Exchange</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="alert-bar" id="alertBar">
+    <span>Use alternate domain for better access</span>
+    <button class="close-alert" onclick="closeAlert()">×</button>
+  </div>
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="logo">
+        <span>fair</span><span class="accent">play</span>
+      </div>
+    </div>
+    <div class="nav-center">
+      <button class="nav-btn">
+        <span class="icon">📰</span> News
+      </button>
+      <button class="nav-btn">
+        <span class="icon">🔄</span> Refresh
+      </button>
+      <button class="nav-btn">
+        <span class="icon">📝</span> Blogs
+      </button>
+    </div>
+    <div class="nav-right">
+      <div class="wallet-balance" id="walletBalance">
+        <span class="icon">💰</span>
+        <span>₹0</span>
+      </div>
+      <select class="lang-select">
+        <option>English</option>
+        <option>Hindi</option>
+      </select>
+      <select class="country-select">
+        <option>🇮🇳 IN</option>
+      </select>
+      <button class="btn-login" onclick="openLoginModal()" id="loginBtn">LOGIN</button>
+      <button class="btn-register" onclick="openRegisterModal()" id="registerBtn">REGISTER</button>
+      <button class="btn-secondary" onclick="demoLogin()" id="demoLoginBtn" style="background: #00b050; border-color: #00b050;">🎮 DEMO</button>
+      <button class="btn-logout" onclick="logout()" id="logoutBtn" style="display: none;">LOGOUT</button>
+    </div>
+  </nav>
+  <div class="sports-tabs">
+    <button class="tab active">INPLAY</button>
+    <button class="tab">FANTASY PRO</button>
+    <button class="tab">HORSE RACING</button>
+    <button class="tab">GREYHOUND</button>
+    <button class="tab">SPORTSBOOK</button>
+    <button class="tab">LIVE CASINO</button>
+    <button class="tab">CRASH GAMES</button>
+    <button class="tab">LIVE CARD</button>
+    <button class="tab">SLOT GAMES</button>
+    <button class="tab">MATKA</button>
+  </div>
+  <div class="main-container">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3>🏇 Racing Sport</h3>
+        <ul>
+          <li>Horse Racing</li>
+          <li>Greyhound Racing</li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h3>⚽ All Sports <span class="live-count">24</span></h3>
+        <ul>
+          <li>Esports</li>
+          <li>Mixed Martial Arts</li>
+          <li>Gaelic Games</li>
+          <li>Volleyball</li>
+          <li>Handball</li>
+          <li>Australian Rules</li>
+          <li>Ice Hockey</li>
+          <li>Basketball</li>
+          <li>Baseball</li>
+          <li>American Football</li>
+          <li>Snooker</li>
+          <li>Table Tennis</li>
+          <li class="active">Cricket</li>
+          <li>Soccer</li>
+          <li>Tennis</li>
+          <li>Virtual Sports</li>
+        </ul>
+      </div>
+      <div class="sidebar-section">
+        <h3>📌 More</h3>
+        <ul>
+          <li>Sportsbook</li>
+          <li>Fantasy Cricket</li>
+          <li>Matka</li>
+          <li>Casino</li>
+          <li>Live Card</li>
+          <li>Slot Games</li>
+        </ul>
+      </div>
+    </aside>
+    <main class="content">
+      <div class="banner-slider">
+        <div class="banner banner-1">
+          <h2>JOIN NOW</h2>
+          <p>Welcome bonus available</p>
+        </div>
+      </div>
+      <section class="inplay-section">
+        <div class="section-header">
+          <span class="accent">▶</span> INPLAY
+        </div>
+        <div class="match-categories">
+          <div class="category-header">
+            <span>CRICKET</span>
+            <div class="category-btns">
+              <button class="category-btn">+ LIVE</button>
+              <button class="category-btn">+ VIRTUAL</button>
+            </div>
+          </div>
+          <div id="matches-container"></div>
+        </div>
+      </section>
+      <section class="live-games">
+        <div class="live-cards">
+          <h3>Live Cards</h3>
+          <div class="games-grid">
+            <div class="game-card">Teen Patti</div>
+            <div class="game-card">Dragon Tiger</div>
+            <div class="game-card">Andar Bahar</div>
+            <div class="game-card">Baccarat</div>
+            <div class="game-card">TeenPatti T20</div>
+          </div>
+        </div>
+        <div class="live-casino">
+          <h3>Live Casino</h3>
+          <div class="games-grid">
+            <div class="game-card">Aviator</div>
+            <div class="game-card">Roulette</div>
+            <div class="game-card">Crazy Time</div>
+            <div class="game-card">Dragon Tiger</div>
+            <div class="game-card">Blackjack</div>
+          </div>
+        </div>
+      </section>
+      <div class="evo-banner">
+        <h2>EVOlution - LIVE CASINO GAMES</h2>
+      </div>
+      <div class="providers">
+        <div class="provider-btn">Lobby Home Slide</div>
+        <div class="provider-btn">Pragmatic</div>
+        <div class="provider-btn">Vivo</div>
+        <div class="provider-btn">Bombay Live</div>
+        <div class="provider-btn">Asia Gaming</div>
+        <div class="provider-btn">Zia</div>
+        <div class="provider-btn">Volatility</div>
+        <div class="provider-btn">Hacksaw</div>
+        <div class="provider-btn">Dragon Horn</div>
+        <div class="provider-btn">Royal</div>
+        <div class="provider-btn">Playtech</div>
+        <div class="provider-btn">Yaw</div>
+      </div>
+    </main>
+  </div>
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-col">
+        <h4>Game</h4>
+        <ul>
+          <li>Live Card</li>
+          <li>Cricket Betting</li>
+          <li>IPL Betting</li>
+          <li>Football Betting</li>
+          <li>Tennis Betting</li>
+          <li>Live Casino</li>
+          <li>Betting App</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li>About Us</li>
+          <li>Rules & Regulation</li>
+          <li>Privacy Policy</li>
+          <li>Responsible Gambling</li>
+          <li>Terms & Conditions</li>
+          <li>Market</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li>fairplay News</li>
+          <li>Sportsbook Betting</li>
+        </ul>
+        <div class="social-icons">
+          <span>📱</span><span>📲</span><span>💬</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© Established in 2026, fairplay is the most trusted betting exchange</p>
+      <p>© 2026 fairplay. All Rights Reserved.</p>
+    </div>
+  </footer>
+  <button class="whatsapp-float" onclick="openWhatsAppModal()">
+    💬 Deposit via WhatsApp
+  </button>
+  <div class="modal" id="whatsappModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeWhatsAppModal()">×</span>
+      <h2>Deposit via WhatsApp</h2>
+      <div class="input-group">
+        <label>Deposit Amount (₹)</label>
+        <input type="number" id="depositAmount" placeholder="Enter amount" min="100">
+      </div>
+      <div class="ref-code">
+        <p>Your Unique Reference:</p>
+        <span id="depositRefCode">---</span>
+      </div>
+      <p>Admin WhatsApp: <a href="#" id="whatsappLink" target="_blank">+977 98068 40014</a></p>
+      <ol>
+        <li>Enter deposit amount above</li>
+        <li>Note your unique reference code</li>
+        <li>Click "Create Deposit Request"</li>
+        <li>Click "Open WhatsApp" to message admin</li>
+        <li>Send UPI payment screenshot + reference code</li>
+        <li>Admin will approve and credit your wallet!</li>
+      </ol>
+      <button class="btn-secondary" onclick="demoDeposit()" style="margin-bottom: 10px;">🤑 Demo Deposit (Instant)</button>
+      <button class="btn-primary" onclick="createDepositRequest()" style="margin-bottom: 10px; background: #2563eb;">Create Deposit Request</button>
+      <button class="btn-primary" onclick="openWhatsApp()">Open WhatsApp</button>
+    </div>
+  </div>
+  <div class="modal" id="loginModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeLoginModal()">×</span>
+      <h2>Login / Register</h2>
+      <form id="loginForm">
+        <input type="text" id="loginPhone" placeholder="Phone Number" required>
+        <input type="text" id="loginOtp" placeholder="OTP (123456)" required>
+        <button type="button" class="btn-secondary" onclick="sendLoginOtp()">Send OTP</button>
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+      <div style="text-align: center; margin-top: 15px;">
+        <button class="btn-secondary" onclick="demoLogin()" style="background: #00b050; border-color: #00b050;">🎮 Demo Login (Instant)</button>
+      </div>
+    </div>
+  </div>
+  <div class="modal" id="betSlipModal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeBetSlipModal()">×</span>
+      <h2>Place Bet</h2>
+      <div class="bet-details">
+        <p><strong>Match:</strong> <span id="betMatchName"></span></p>
+        <p><strong>Type:</strong> <span id="betType"></span> (<span id="betSelection"></span>)</p>
+        <p><strong>Odds:</strong> <span id="betOdds"></span></p>
+      </div>
+      <div class="input-group">
+        <label>Stake Amount (₹)</label>
+        <input type="number" id="betStake" placeholder="Enter stake" min="100" value="100">
+      </div>
+      <div class="potential-win">
+        <p>Potential Win: ₹<span id="potentialWin">0</span></p>
+      </div>
+      <button class="btn-primary" onclick="placeBet()">Place Bet</button>
+    </div>
+  </div>
+  <script src="https://cdn.socket.io/4.8.3/socket.io.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

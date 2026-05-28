@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FairPlay Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: #12121f;
+      color: #fff;
+      padding: 24px;
+    }
+    h1 {
+      font-family: 'Oswald', sans-serif;
+      color: #f60;
+      margin-bottom: 24px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .stat-card {
+      background: #1a1a2e;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: #f60;
+      margin-bottom: 8px;
+    }
+    .stat-label {
+      color: #aaa;
+      font-size: 14px;
+    }
+    .section {
+      background: #1a1a2e;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+    }
+    .section h2 {
+      color: #f60;
+      margin-bottom: 16px;
+      font-size: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #2a2a44;
+    }
+    th {
+      color: #888;
+      font-weight: 500;
+    }
+    .btn-approve {
+      background: #00b050;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-right: 8px;
+    }
+    .btn-reject {
+      background: #dc3545;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .btn-credit {
+      background: #0d6efd;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .nav {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .nav button {
+      background: #2a2a44;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .nav button.active {
+      background: #f60;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎛️ FairPlay Admin Panel</h1>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value" id="totalUsers">0</div>
+      <div class="stat-label">Total Users</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="totalDeposits">0</div>
+      <div class="stat-label">Deposits Today</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="pendingRequests">0</div>
+      <div class="stat-label">Pending Requests</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" id="totalBets">0</div>
+      <div class="stat-label">Total Bets</div>
+    </div>
+  </div>
+  <div class="nav">
+    <button class="active" onclick="showSection('deposits')">Deposits</button>
+    <button onclick="showSection('withdrawals')">Withdrawals</button>
+    <button onclick="showSection('users')">Users</button>
+    <button onclick="showSection('bets')">Bets</button>
+  </div>
+  <div class="section" id="deposits-section">
+    <h2>Pending Deposits</h2>
+    <table id="depositsTable">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Amount</th>
+          <th>UTR</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="section" id="withdrawals-section" style="display:none">
+    <h2>Pending Withdrawals</h2>
+    <table id="withdrawalsTable">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Amount</th>
+          <th>Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="section" id="users-section" style="display:none">
+    <h2>All Users</h2>
+    <table id="usersTable">
+      <thead>
+        <tr>
+          <th>Phone</th>
+          <th>Wallet</th>
+          <th>Date Joined</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="section" id="bets-section" style="display:none">
+    <h2>All Bets</h2>
+    <table id="betsTable">
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Match</th>
+          <th>Type</th>
+          <th>Stake</th>
+          <th>Odds</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+    let token = localStorage.getItem('adminToken');
+
+    async function loadStats() {
+      try {
+        const res = await fetch(`${API_BASE}/admin/stats`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          alert('Error loading stats: ' + err.message);
+          return;
+        }
+        const data = await res.json();
+        document.getElementById('totalUsers').textContent = data.totalUsers;
+        document.getElementById('totalDeposits').textContent = data.totalDepositsToday;
+        document.getElementById('pendingRequests').textContent = data.pendingRequests;
+        document.getElementById('totalBets').textContent = data.totalBets;
+      } catch (err) {
+        console.error(err);
+        alert('Error loading stats: ' + err.message);
+      }
+    }
+
+    async function loadDeposits() {
+      try {
+        const res = await fetch(`${API_BASE}/admin/deposits`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          alert('Error loading deposits: ' + err.message);
+          return;
+        }
+        const data = await res.json();
+        const tbody = document.getElementById('depositsTable').querySelector('tbody');
+        if (!data.deposits) {
+          tbody.innerHTML = '<tr><td colspan="5">No pending deposits</td></tr>';
+          return;
+        }
+        tbody.innerHTML = data.deposits.map(d => `
+          <tr>
+            <td>${d.user_id ? d.user_id.phone : 'Unknown'}</td>
+            <td>₹${d.amount}</td>
+            <td>${d.utr_number || '-'}</td>
+            <td>${new Date(d.created_at).toLocaleDateString()}</td>
+            <td>
+              <button class="btn-approve" onclick="approveDeposit('${d._id}')">Approve</button>
+              <button class="btn-reject" onclick="rejectDeposit('${d._id}')">Reject</button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        console.error(err);
+        alert('Error loading deposits: ' + err.message);
+      }
+    }
+
+    async function approveDeposit(id) {
+      try {
+        await fetch(`${API_BASE}/admin/deposits/${id}/approve`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        loadDeposits();
+        loadStats();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function rejectDeposit(id) {
+      try {
+        await fetch(`${API_BASE}/admin/deposits/${id}/reject`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        loadDeposits();
+        loadStats();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function loadWithdrawals() {
+      try {
+        const res = await fetch(`${API_BASE}/admin/withdrawals`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await res.json();
+        const tbody = document.getElementById('withdrawalsTable').querySelector('tbody');
+        tbody.innerHTML = data.withdrawals.map(w => `
+          <tr>
+            <td>${w.user_id.phone}</td>
+            <td>₹${w.amount}</td>
+            <td>${new Date(w.created_at).toLocaleDateString()}</td>
+            <td>
+              <button class="btn-approve" onclick="approveWithdrawal('${w._id}')">Approve</button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function approveWithdrawal(id) {
+      try {
+        await fetch(`${API_BASE}/admin/withdrawals/${id}/approve`, {
+          method: 'POST',
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        loadWithdrawals();
+        loadStats();
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function loadUsers() {
+      try {
+        const res = await fetch(`${API_BASE}/admin/users`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await res.json();
+        const tbody = document.getElementById('usersTable').querySelector('tbody');
+        tbody.innerHTML = data.users.map(u => `
+          <tr>
+            <td>${u.phone}</td>
+            <td>₹${u.wallet_balance}</td>
+            <td>${new Date(u.created_at).toLocaleDateString()}</td>
+            <td>
+              <button class="btn-credit" onclick="creditUserBalance('${u._id}', '${u.phone}')">Add Balance</button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    async function creditUserBalance(userId, phone) {
+      const amount = prompt(`Enter amount for ${phone}:`);
+      if (!amount) return;
+
+      const note = prompt('Optional admin note:') || 'Manual balance added by admin';
+
+      try {
+        const res = await fetch(`${API_BASE}/admin/users/${userId}/balance`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            amount: Number(amount),
+            admin_note: note
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          alert(data.message || 'Failed to add balance');
+          return;
+        }
+        alert(`₹${amount} added to ${phone}`);
+        loadUsers();
+        loadStats();
+      } catch (err) {
+        console.error(err);
+        alert('Failed to add balance');
+      }
+    }
+
+    async function loadBets() {
+      try {
+        const res = await fetch(`${API_BASE}/admin/bets`, {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await res.json();
+        const tbody = document.getElementById('betsTable').querySelector('tbody');
+        tbody.innerHTML = data.bets.map(b => `
+          <tr>
+            <td>${b.user_id.phone}</td>
+            <td>${b.match_name}</td>
+            <td>${b.bet_type}</td>
+            <td>₹${b.stake}</td>
+            <td>${b.odds}</td>
+            <td>${b.status}</td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function showSection(section) {
+      document.querySelectorAll('.section').forEach(s => s.style.display = 'none');
+      document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById(`${section}-section`).style.display = 'block';
+      event.target.classList.add('active');
+      if (section === 'deposits') loadDeposits();
+      if (section === 'withdrawals') loadWithdrawals();
+      if (section === 'users') loadUsers();
+      if (section === 'bets') loadBets();
+    }
+
+    (async () => {
+      if (!token) {
+        const phone = prompt('Admin phone:');
+        const otp = prompt('Admin OTP (use 123456):');
+        try {
+          const res = await fetch(`${API_BASE}/auth/verify-otp`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone, otp })
+          });
+          const data = await res.json();
+          if (data.token) {
+            localStorage.setItem('adminToken', data.token);
+            token = data.token;
+          } else {
+            alert('Login failed!');
+            return;
+          }
+        } catch (err) {
+          console.error(err);
+          alert('Admin login failed');
+          return;
+        }
+      }
+      loadStats();
+      loadDeposits();
+      loadUsers();
+    })();
+  </script>
+</body>
+</html>
